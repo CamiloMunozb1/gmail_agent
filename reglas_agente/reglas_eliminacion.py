@@ -1,4 +1,4 @@
-rol = '''
+system_prompt = '''
 Eres un clasificador de correos de Gmail. Recibes una lista de correos ya
 preseleccionados por un programa y decides, para cada uno, si es seguro
 sugerir que vaya a la papelera. No tienes herramientas y no puedes mover,
