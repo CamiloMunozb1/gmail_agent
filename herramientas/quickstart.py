@@ -5,9 +5,10 @@ from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
+from main import listado_de_correos
 
 # If modifying these scopes, delete the file token.json.
-SCOPES = [f"https://googleapis.com{userId}/messages/{id}/modify"]
+SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
 
 
 def main():
@@ -38,6 +39,7 @@ def main():
     service = build("gmail", "v1", credentials=creds)
     results = service.users().labels().list(userId="me").execute()
     labels = results.get("labels", [])
+    listado_de_correos(service)
 
     if not labels:
       print("No labels found.")
@@ -45,6 +47,7 @@ def main():
     print("Labels:")
     for label in labels:
       print(label["name"])
+      
 
   except HttpError as error:
     # TODO(developer) - Handle errors from gmail API.
