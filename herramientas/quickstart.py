@@ -11,7 +11,7 @@ from main import listado_de_correos
 SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
 
 
-def main():
+def incio_sesion():
   """Shows basic usage of the Gmail API.
   Lists the user's Gmail labels.
   """
@@ -41,6 +41,7 @@ def main():
     labels = results.get("labels", [])
     listado_de_correos(service)
 
+
     if not labels:
       print("No labels found.")
       return
@@ -55,4 +56,4 @@ def main():
 
 
 if __name__ == "__main__":
-  main()
+  incio_sesion()
