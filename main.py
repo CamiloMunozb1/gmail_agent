@@ -13,14 +13,17 @@ def listado_de_correos(service):
     resultado = service.users().messages().list(userId="me",q='unread',maxResults=50).execute()
     mensajes = resultado.get('messages',[])
     for mensaje in mensajes:
-        if mensaje:
-            lista_id.append(mensaje)
+        ids = mensaje['id']
+        if ids:
+            lista_id.append(ids)
     lectura_del_correo(service,lista_id)
     return lista_id
 
+
 def lectura_del_correo(service,lista_id):
-    correos = service.users().messages().get(userId="me",id=lista_id).execute()
-    print(correos)
+    for ids in lista_id:
+        correos = service.users().messages().get(userId="me",id=ids,format="metadata",metadataHeaders=["From","Subject"]).execute()
+        print(correos)
 
 
 def mover_papelera(service,mensajes_id):
