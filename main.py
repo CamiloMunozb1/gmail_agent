@@ -1,6 +1,7 @@
 from langchain_google_genai import ChatGoogleGenerativeAI
 from dotenv import load_dotenv
 from reglas_agente.reglas_eliminacion import system_prompt
+from decimal import Decimal
 import os
 
 load_dotenv()
@@ -23,7 +24,24 @@ def listado_de_correos(service):
 def lectura_del_correo(service,lista_id):
     for ids in lista_id:
         correos = service.users().messages().get(userId="me",id=ids,format="metadata",metadataHeaders=["From","Subject"]).execute()
-        print(correos)
+        if 'UNREAD' in correos['labelIds'] and 'CATEGORY_UPDATES' in correos['labelIds']:
+            ids = correos['id']
+            remitente = correos['payload']['headers'][0]['value']
+            asunto = correos['payload']['headers'][1]['value']
+            internaldate = correos['internalDate']
+            promt = {
+                "id" : ids,
+                "remitente" : remitente,
+                "asunto" : asunto,
+                "categorias" : "notificaciones",
+                "dias_desde_recepcion" : internaldate,
+                "leido" : False,
+                "destacado" : False,
+                "importante" : False
+            }
+            print(promt)
+
+
 
 
 def mover_papelera(service,mensajes_id):
